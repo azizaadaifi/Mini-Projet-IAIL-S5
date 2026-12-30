@@ -11,7 +11,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { getTransactions, Transaction } from '../services/transactions';
+import { getTransactions, type Transaction } from '../services/transactions';
 
 const MONTHS = [
   'Janvier', 'Février', 'Mars', 'Avril',

@@ -15,6 +15,7 @@ import {
   addTransaction,
   getTransactions,
   updateTransaction,
+  type Transaction,
 } from '../services/transactions';
 
 export default function FormulaireScreen() {
