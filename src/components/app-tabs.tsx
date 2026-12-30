@@ -1,24 +1,68 @@
-import { Colors } from '@/constants/theme';
-import { NativeTabs } from 'expo-router/native-tabs';
-import { useColorScheme } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Text } from 'react-native';
 export default function AppTabs() {
-  const scheme = useColorScheme();
-  const colors = Colors[scheme === 'dark' ? 'dark' : 'light'];
-  return (
-    <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}
+return (
+<Tabs
+screenOptions={{
+headerShown: false,
+tabBarActiveTintColor: '#8E6D9F',
+tabBarInactiveTintColor: '#A99AAF',
+
+        tabBarStyle: {
+          backgroundColor: '#FFFFFF',
+          borderTopColor: '#E9DFED',
+     borderTopWidth: 1,
+      height: 68,
+    paddingTop: 7,
+          paddingBottom: 7,
+          elevation: 8,
+        },
+
+        tabBarLabelStyle: {
+          fontSize: 13,
+          fontWeight: '600',
+        },
+      }}
     >
-  <NativeTabs.Trigger name="index">
-  <NativeTabs.Trigger.Label>Accueil</NativeTabs.Trigger.Label>
-  </NativeTabs.Trigger>
-<NativeTabs.Trigger name="transactions">
-  <NativeTabs.Trigger.Label>Transactions</NativeTabs.Trigger.Label>
-</NativeTabs.Trigger>
-<NativeTabs.Trigger name="statistics">
-<NativeTabs.Trigger.Label>Statistiques</NativeTabs.Trigger.Label>
-</NativeTabs.Trigger>
-    </NativeTabs>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Accueil',
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 22 }}>⌂</Text>
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="transactions"
+        options={{
+          title: 'Transactions',
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 21 }}>▤</Text>
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="statistics"
+        options={{
+          title: 'Statistiques',
+          tabBarIcon: ({ color }) => (
+            <Text style={{ color, fontSize: 21 }}>▥</Text>
+          ),
+        }}
+      />
+
+      <Tabs.Screen
+        name="formulaire"
+        options={{ href: null }}
+      />
+
+      <Tabs.Screen
+        name="detail"
+        options={{ href: null }}
+      />
+    </Tabs>
   );
 }
