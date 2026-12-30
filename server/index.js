@@ -3,6 +3,15 @@ const express = require('express');
 const app = express();
 const PORT = 3000;
 app.use(express.json());
+app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+        return res.status(400).json({
+            message: 'Format JSON invalide'
+        });
+    }
+
+    next(err);
+});
 const transactions = [
     {
         id: 1,
@@ -90,7 +99,7 @@ app.get('/depenses/total', (req, res) => {
         totalDepenses: totalDepenses
     });
 });
-// Calcul du solde
+
 app.get('/solde', (req, res) => {
     const totalRevenus = transactions
         .filter(t => t.type === 'revenu')
@@ -274,6 +283,28 @@ app.delete('/transactions/:id', (req, res) => {
     });
 });
 
+app.get('/depenses/par-categorie', (req, res) => {
+    const statistiques = {};
+
+    transactions
+        .filter(t => t.type === 'depense')
+        .forEach(t => {
+            if (!statistiques[t.categorie]) {
+                statistiques[t.categorie] = 0;
+            }
+
+            statistiques[t.categorie] += t.montant;
+        });
+
+    res.json(statistiques);
+});
+app.use((err, req, res, next) => {
+    console.error(err.stack);
+
+    res.status(500).json({
+        message: 'Une erreur interne du serveur est survenue'
+    });
+});
 app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
 });
